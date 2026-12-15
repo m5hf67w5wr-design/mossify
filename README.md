@@ -1,17 +1,40 @@
 # Mossify
 
-A small Fabric mod for Minecraft 26.4 that gradually weathers common cobblestone and stone-brick building blocks into their vanilla mossy variants.
+A lightweight Fabric mod for Minecraft 26.4 that makes stone builds age naturally over time.
 
-## What it changes
+## v1.2.0 features
 
-- Cobblestone -> Mossy Cobblestone
-- Cobblestone Wall -> Mossy Cobblestone Wall
-- Stone Bricks -> Mossy Stone Bricks
-- Stone Brick Stairs -> Mossy Stone Brick Stairs
-- Stone Brick Slab -> Mossy Stone Brick Slab
-- Stone Brick Wall -> Mossy Stone Brick Wall
+- Moss weathering uses the original v1.0.1 speed by default.
+- Cobblestone and stone-brick variants can become mossy.
+- Stone Bricks can independently become Cracked Stone Bricks.
+- Cracking is not a prerequisite for moss. A normal stone brick can become mossy directly, or it can crack first and later become mossy.
+- Vines can occasionally appear on suitable exposed vertical faces.
+- Moss, cracking, and vines can each be enabled/disabled and sped up/slowed down independently.
 
-Rain, nearby water, and nearby moss/mossy blocks increase the chance of weathering.
+## Configuration
+
+After launching the game once with Mossify v1.2.0, edit:
+
+`config/mossify.properties`
+
+Default values:
+
+```
+enableMoss=true
+mossSpeedMultiplier=1.0
+enableCracking=true
+crackSpeedMultiplier=1.0
+enableVines=true
+vineSpeedMultiplier=1.0
+```
+
+For each speed multiplier:
+- `1.0` = default speed
+- `0.5` = half speed
+- `2.0` = double speed
+- `0.0` = effectively disabled
+
+Restart Minecraft after editing the config.
 
 ## Requirements
 
@@ -19,21 +42,3 @@ Rain, nearby water, and nearby moss/mossy blocks increase the chance of weatheri
 - Fabric Loader 0.20.1+
 - Fabric API 0.169.4+26.4
 - Java 25
-
-## GitHub build
-
-The included GitHub Actions workflow builds with Java 25 and Gradle 9.8.2.
-
-After the repository is pushed to GitHub, open the repository's **Actions** tab, choose **Build Mossify**, and run the workflow if it has not already started automatically. When it finishes, download the artifact named `Mossify-1.0.1-Minecraft-26.4-Fabric`.
-
-Inside the downloaded artifact is `mossify-1.0.1.jar`. Put that jar in the `mods` folder of your Minecraft 26.4 Fabric instance, together with Fabric API.
-
-## Local build
-
-With Java 25 and Gradle 9.8.2 installed:
-
-    gradle build
-
-The mod jar will be created at:
-
-    build/libs/mossify-1.0.1.jar
