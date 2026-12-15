@@ -28,9 +28,21 @@ jobs:
           gradle-version: '9.8.2'
 
       - name: Build Mossify
-        run: gradle build
+        shell: bash
+        run: |
+          set +e
+          gradle build --stacktrace 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          {
+            echo "### Gradle build log"
+            echo '~~~text'
+            tail -n 220 build.log
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
 
       - name: Upload mod jar
+        if: success()
         uses: actions/upload-artifact@v7
         with:
           name: Mossify-1.0.1-Minecraft-26.4-Fabric
