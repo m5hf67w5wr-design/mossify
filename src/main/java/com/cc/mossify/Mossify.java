@@ -23,10 +23,11 @@ public final class Mossify implements ModInitializer {
             Blocks.STONE_BRICK_WALL, Blocks.MOSSY_STONE_BRICK_WALL
     );
 
-    private static final int SAMPLES_PER_PLAYER_PER_TICK = 8;
+    // Sample much more aggressively than v1.0.1 so ordinary builds visibly age.
+    private static final int SAMPLES_PER_PLAYER_PER_TICK = 96;
     private static final int HORIZONTAL_RADIUS = 24;
     private static final int VERTICAL_RADIUS = 12;
-    private static final double BASE_CHANCE = 0.01;
+    private static final double BASE_CHANCE = 0.075;
 
     @Override
     public void onInitialize() {
@@ -60,9 +61,13 @@ public final class Mossify implements ModInitializer {
 
         double chance = BASE_CHANCE;
 
-        if (level.isRainingAt(pos.above())) chance *= 6.0;
-        if (hasNearbyWater(level, pos)) chance *= 5.0;
-        if (hasNearbyMoss(level, pos)) chance *= 4.0;
+        // Environmental bonuses are intentionally strong: damp/mossy builds
+        // should visibly weather in a few minutes rather than tens of minutes.
+        if (level.isRainingAt(pos.above())) chance *= 3.0;
+        if (hasNearbyWater(level, pos)) chance *= 3.0;
+        if (hasNearbyMoss(level, pos)) chance *= 3.0;
+
+        chance = Math.min(chance, 1.0);
 
         if (random.nextDouble() < chance) {
             BlockState newState = mossyBlock.withPropertiesOf(oldState);
