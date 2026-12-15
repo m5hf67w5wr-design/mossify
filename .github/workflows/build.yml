@@ -4,9 +4,11 @@ on:
   workflow_dispatch:
   push:
     branches: [ main ]
+    paths-ignore:
+      - build-failure.log
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -33,13 +35,18 @@ jobs:
           set +e
           gradle build --stacktrace 2>&1 | tee build.log
           status=${PIPESTATUS[0]}
-          {
-            echo "### Gradle build log"
-            echo '~~~text'
-            tail -n 220 build.log
-            echo '~~~'
-          } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+
+      - name: Save failure log to repository
+        if: failure()
+        shell: bash
+        run: |
+          tail -n 320 build.log > build-failure.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build-failure.log
+          git commit -m "Save build failure log [skip ci]" || exit 0
+          git push
 
       - name: Upload mod jar
         if: success()
